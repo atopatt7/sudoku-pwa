@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a1a">
+<title>數獨 Sudoku</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button id="difficultyBtn" class="difficulty-label">難度: <span id="difficultyText">中等</span></button>
+    <div class="timer" id="timer">00:00</div>
+  </header>
+
+  <div id="board" class="board"></div>
+
+  <div class="toolbar">
+    <button id="undoBtn" class="tool-btn">↩️<span>撤銷</span></button>
+    <button id="noteBtn" class="tool-btn">✏️<span>筆記</span></button>
+    <button id="hintBtn" class="tool-btn">💡<span>提示 <span id="hintCount">3</span></span></button>
+    <button id="eraserBtn" class="tool-btn">🧹<span>橡皮擦</span></button>
+  </div>
+
+  <div id="numberPad" class="number-pad"></div>
+</div>
+
+<div id="difficultyModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>選擇難度</h2>
+    <div class="difficulty-options">
+      <button class="difficulty-option" data-difficulty="easy">簡單</button>
+      <button class="difficulty-option" data-difficulty="medium">中等</button>
+      <button class="difficulty-option" data-difficulty="hard">困難</button>
+      <button class="difficulty-option" data-difficulty="expert">專家</button>
+    </div>
+    <button id="cancelDifficultyBtn" class="modal-cancel hidden">取消</button>
+  </div>
+</div>
+
+<div id="winModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>🎉 完成！</h2>
+    <p>花費時間：<span id="winTime">00:00</span></p>
+    <p>最佳紀錄：<span id="winBest">--:--</span></p>
+    <button id="newGameBtn" class="modal-primary">再玩一局</button>
+  </div>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator)
+    navigator.serviceWorker.register('./sw.js');
+</script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/solver.js"></script>
+<script defer src="js/generator.js"></script>
+<script defer src="js/storage.js"></script>
+<script defer src="js/board.js"></script>
+<script defer src="js/input.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
