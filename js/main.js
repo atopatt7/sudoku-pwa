@@ -15,12 +15,16 @@
   const hintBtn = document.getElementById('hintBtn');
   const hintCountEl = document.getElementById('hintCount');
   const eraserBtn = document.getElementById('eraserBtn');
+  const resetBtn = document.getElementById('resetBtn');
   const difficultyModal = document.getElementById('difficultyModal');
   const cancelDifficultyBtn = document.getElementById('cancelDifficultyBtn');
   const winModal = document.getElementById('winModal');
   const winTimeEl = document.getElementById('winTime');
   const winBestEl = document.getElementById('winBest');
   const newGameBtn = document.getElementById('newGameBtn');
+  const resetModal = document.getElementById('resetModal');
+  const confirmResetBtn = document.getElementById('confirmResetBtn');
+  const cancelResetBtn = document.getElementById('cancelResetBtn');
 
   function isBoardComplete(values, solution) {
     for (let r = 0; r < 9; r++) {
@@ -246,6 +250,33 @@
     afterChange();
   }
 
+  function openResetModal() {
+    if (!state) return;
+    resetModal.classList.remove('hidden');
+  }
+
+  function closeResetModal() {
+    resetModal.classList.add('hidden');
+  }
+
+  function resetPuzzle() {
+    if (!state) return;
+    stopTimer();
+    state.values = window.SudokuUtils.deepCopyGrid(state.puzzle);
+    state.notes = window.SudokuUtils.emptyNotesGrid();
+    state.hintsRemaining = DEFAULT_HINTS;
+    state.elapsedSeconds = 0;
+    state.selectedDigit = null;
+    state.eraserMode = false;
+    state.noteMode = false;
+    state.history = [];
+    state.solved = false;
+    persist();
+    refreshUI();
+    startTimer();
+    closeResetModal();
+  }
+
   function startNewGame(difficulty) {
     stopTimer();
     state = createInitialState(difficulty);
@@ -276,6 +307,9 @@
     noteBtn.addEventListener('click', handleNoteToggle);
     eraserBtn.addEventListener('click', handleEraserToggle);
     hintBtn.addEventListener('click', handleHint);
+    resetBtn.addEventListener('click', openResetModal);
+    confirmResetBtn.addEventListener('click', resetPuzzle);
+    cancelResetBtn.addEventListener('click', closeResetModal);
     newGameBtn.addEventListener('click', () => {
       winModal.classList.add('hidden');
       openDifficultyModal(true);

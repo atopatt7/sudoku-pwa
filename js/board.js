@@ -38,6 +38,10 @@
 
         cell.classList.toggle('selected-value', value !== 0 && state.selectedDigit === value);
 
+        const isError = !isGiven && value !== 0 &&
+          window.SudokuSolver.hasConflict(state.values, r, c, value);
+        cell.classList.toggle('error', isError);
+
         if (value !== 0) {
           cell.classList.remove('notes');
           cell.textContent = String(value);

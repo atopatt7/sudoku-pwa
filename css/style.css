@@ -153,6 +153,11 @@ body {
   background: var(--selected-bg);
 }
 
+.cell.error {
+  color: var(--danger);
+  background: rgba(255, 107, 107, 0.14);
+}
+
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -175,7 +180,7 @@ body {
   max-width: 480px;
   display: flex;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
 }
 
 .tool-btn {
@@ -188,12 +193,12 @@ body {
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: 10px;
-  padding: 8px 4px;
-  font-size: 11px;
+  padding: 8px 2px;
+  font-size: 10px;
 }
 
 .tool-btn span {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .tool-btn.active {

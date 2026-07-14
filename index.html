@@ -25,6 +25,7 @@
     <button id="noteBtn" class="tool-btn">✏️<span>筆記</span></button>
     <button id="hintBtn" class="tool-btn">💡<span>提示 <span id="hintCount">3</span></span></button>
     <button id="eraserBtn" class="tool-btn">🧹<span>橡皮擦</span></button>
+    <button id="resetBtn" class="tool-btn">🔄<span>重製</span></button>
   </div>
 
   <div id="numberPad" class="number-pad"></div>
@@ -49,6 +50,15 @@
     <p>花費時間：<span id="winTime">00:00</span></p>
     <p>最佳紀錄：<span id="winBest">--:--</span></p>
     <button id="newGameBtn" class="modal-primary">再玩一局</button>
+  </div>
+</div>
+
+<div id="resetModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>重製本局？</h2>
+    <p>會清空目前填入的數字與筆記，並重新計時，題目維持不變。</p>
+    <button id="confirmResetBtn" class="modal-primary">確定重製</button>
+    <button id="cancelResetBtn" class="modal-cancel">取消</button>
   </div>
 </div>
 
